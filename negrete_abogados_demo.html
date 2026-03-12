@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negrete & Abogados | Derecho Familiar</title>
+  <style>
+    :root{
+      --navy:#0f1f3d;
+      --navy-2:#1d315f;
+      --gold:#c8a96b;
+      --light:#f5f7fb;
+      --text:#243142;
+      --muted:#5c6a7d;
+      --white:#ffffff;
+      --shadow:0 12px 30px rgba(15,31,61,.12);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#eef2f8 0%, #f8fafc 45%, #eef2f8 100%);
+    }
+
+    a{text-decoration:none;color:inherit}
+
+    .topbar{
+      background:var(--navy);
+      color:#e9eef8;
+      padding:10px 24px;
+      font-size:14px;
+      text-align:center;
+      letter-spacing:.2px;
+    }
+
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter: blur(10px);
+      background:rgba(255,255,255,.9);
+      border-bottom:1px solid rgba(15,31,61,.08);
+    }
+
+    .nav-inner{
+      max-width:1180px;
+      margin:0 auto;
+      padding:16px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .brand h1{
+      margin:0;
+      color:var(--navy);
+      font-size:28px;
+      font-weight:700;
+      letter-spacing:.6px;
+    }
+
+    .brand span{
+      color:var(--gold);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .menu{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--navy);
+      font-size:15px;
+    }
+
+    .menu a:hover{color:var(--gold)}
+
+    .cta-mini{
+      background:var(--navy);
+      color:white;
+      padding:10px 16px;
+      border-radius:999px;
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      max-width:1180px;
+      margin:0 auto;
+      padding:72px 22px 48px;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .hero-copy{
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(15,31,61,.08);
+      border-radius:28px;
+      padding:42px;
+      box-shadow:var(--shadow);
+    }
+
+    .eyebrow{
+      font-family:Arial, Helvetica, sans-serif;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:700;
+      letter-spacing:2px;
+      font-size:12px;
+      margin-bottom:14px;
+    }
+
+    .hero h2{
+      margin:0 0 16px;
+      font-size:52px;
+      line-height:1.08;
+      color:var(--navy);
+    }
+
+    .hero p{
+      margin:0 0 26px;
+      font-size:18px;
+      line-height:1.75;
+      color:var(--muted);
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 22px;
+      border-radius:999px;
+      font-family:Arial, Helvetica, sans-serif;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--navy);
+      color:var(--white);
+      box-shadow:var(--shadow);
+    }
+
+    .btn-primary:hover{transform:translateY(-1px)}
+
+    .btn-secondary{
+      background:transparent;
+      color:var(--navy);
+      border:1.5px solid rgba(15,31,61,.18);
+    }
+
+    .hero-card{
+      background:linear-gradient(145deg,var(--navy),#16284d 60%, #223b70 100%);
+      color:white;
+      border-radius:30px;
+      padding:34px;
+      min-height:480px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before,
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(200,169,107,.12);
+    }
+
+    .hero-card::before{width:240px;height:240px;top:-40px;right:-40px}
+    .hero-card::after{width:160px;height:160px;bottom:-35px;left:-30px}
+
+    .badge{
+      display:inline-block;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;
+      font-family:Arial, Helvetica, sans-serif;
+      color:#e7edf8;
+      font-size:13px;
+      width:max-content;
+      backdrop-filter:blur(8px);
+    }
+
+    .hero-card h3{
+      font-size:34px;
+      line-height:1.2;
+      margin:18px 0 12px;
+    }
+
+    .hero-card p{
+      font-family:Arial, Helvetica, sans-serif;
+      line-height:1.7;
+      color:#d8e0ef;
+      margin:0;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:24px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:20px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:24px;
+      margin-bottom:6px;
+    }
+
+    .stat span{
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:12px;
+      color:#d8e0ef;
+      text-transform:uppercase;
+      letter-spacing:1.3px;
+    }
+
+    .section{
+      max-width:1180px;
+      margin:0 auto;
+      padding:26px 22px 70px;
+    }
+
+    .section-head{
+      text-align:center;
+      margin-bottom:26px;
+    }
+
+    .section-head h3{
+      margin:0 0 10px;
+      font-size:38px;
+      color:var(--navy);
+    }
+
+    .section-head p{
+      margin:0 auto;
+      max-width:760px;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:17px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:28px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.95);
+      border:1px solid rgba(15,31,61,.08);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .icon{
+      width:54px;
+      height:54px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(145deg, rgba(15,31,61,.08), rgba(200,169,107,.18));
+      color:var(--navy);
+      font-size:24px;
+      margin-bottom:14px;
+    }
+
+    .card h4{
+      margin:0 0 10px;
+      font-size:24px;
+      color:var(--navy);
+    }
+
+    .card p{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      line-height:1.7;
+      color:var(--muted);
+      font-size:15.5px;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:22px;
+      align-items:stretch;
+      margin-top:16px;
+    }
+
+    .panel{
+      background:rgba(255,255,255,.95);
+      border:1px solid rgba(15,31,61,.08);
+      border-radius:26px;
+      padding:32px;
+      box-shadow:var(--shadow);
+    }
+
+    .panel.dark{
+      background:linear-gradient(140deg, var(--navy), #20386c);
+      color:white;
+    }
+
+    .panel h4{
+      margin:0 0 14px;
+      font-size:28px;
+    }
+
+    .panel p, .panel li{
+      font-family:Arial, Helvetica, sans-serif;
+      line-height:1.8;
+      font-size:16px;
+    }
+
+    .panel ul{
+      margin:12px 0 0;
+      padding-left:18px;
+    }
+
+    .panel.dark p, .panel.dark li{color:#e5ebf6}
+
+    .contact-box{
+      margin-top:26px;
+      background:linear-gradient(135deg, #ffffff 0%, #eef3fb 100%);
+      border:1px solid rgba(15,31,61,.08);
+      border-radius:28px;
+      padding:36px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .contact-box h3{
+      margin:0 0 10px;
+      font-size:36px;
+      color:var(--navy);
+    }
+
+    .contact-box p{
+      margin:0 auto 22px;
+      max-width:760px;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:17px;
+    }
+
+    .whatsapp-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      background:#25D366;
+      color:white;
+      padding:16px 28px;
+      border-radius:999px;
+      font-family:Arial, Helvetica, sans-serif;
+      font-weight:700;
+      font-size:17px;
+      box-shadow:0 14px 28px rgba(37,211,102,.24);
+    }
+
+    .mini-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:14px;
+    }
+
+    .footer{
+      background:var(--navy);
+      color:#dbe4f1;
+      padding:34px 22px;
+      margin-top:20px;
+    }
+
+    .footer-inner{
+      max-width:1180px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      align-items:center;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .footer strong{color:white}
+
+    .floating-wa{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#25D366;
+      color:white;
+      font-size:26px;
+      box-shadow:0 14px 28px rgba(37,211,102,.32);
+      z-index:30;
+    }
+
+    @media (max-width: 980px){
+      .hero,.about{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .hero h2{font-size:42px}
+    }
+
+    @media (max-width: 680px){
+      .menu{display:none}
+      .hero{padding-top:38px}
+      .hero-copy,.hero-card,.panel,.contact-box{padding:24px}
+      .cards,.stats{grid-template-columns:1fr}
+      .hero h2{font-size:34px}
+      .section-head h3,.contact-box h3{font-size:30px}
+      .brand h1{font-size:23px}
+      .cta-mini{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Atención jurídica en materia familiar · Confidencialidad · Acompañamiento profesional</div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <h1>Negrete &amp; Abogados</h1>
+        <span>Derecho Familiar</span>
+      </div>
+      <nav class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="cta-mini" href="https://wa.me/524622492096?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20en%20derecho%20familiar" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow">Asesoría especializada</div>
+        <h2>Soluciones legales con seriedad, discreción y enfoque humano.</h2>
+        <p>
+          En <strong>Negrete &amp; Abogados</strong> atendemos asuntos de derecho familiar con una visión profesional y estratégica. Brindamos acompañamiento jurídico en procesos sensibles, buscando proteger derechos, patrimonio y estabilidad familiar.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/524622492096?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20en%20derecho%20familiar" target="_blank" rel="noopener noreferrer">📱 Contactar por WhatsApp</a>
+          <a class="btn btn-secondary" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div>
+          <span class="badge">Despacho enfocado en derecho familiar</span>
+          <h3>Atención clara y profesional en cada etapa del proceso.</h3>
+          <p>
+            Asesoramos en divorcio, custodia, pensión alimenticia, convivencia, reconocimiento de paternidad y otros procedimientos familiares con un trato formal y cercano.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Divorcio</strong><span>Voluntario e incausado</span></div>
+          <div class="stat"><strong>Custodia</strong><span>Interés superior del menor</span></div>
+          <div class="stat"><strong>Alimentos</strong><span>Fijación y modificación</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="section-head">
+        <h3>Servicios en materia familiar</h3>
+        <p>
+          La página está estructurada para presentar un despacho con imagen institucional seria, adecuada para promoción digital, demostración académica o futura publicación en hosting.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">⚖️</div>
+          <h4>Divorcio</h4>
+          <p>Orientación y representación legal en divorcio voluntario, administrativo o incausado, con atención puntual al convenio y a los efectos jurídicos derivados.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">👨‍👩‍👧</div>
+          <h4>Guarda y custodia</h4>
+          <p>Asuntos relacionados con custodia provisional o definitiva, convivencia, patria potestad y medidas para proteger el bienestar de niñas, niños y adolescentes.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">📄</div>
+          <h4>Pensión alimenticia</h4>
+          <p>Procedimientos para fijación, incremento, reducción o cumplimiento de alimentos, según las necesidades del acreedor y la capacidad económica del deudor.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🧬</div>
+          <h4>Paternidad y filiación</h4>
+          <p>Tramitación de reconocimiento de paternidad, impugnación, investigación de filiación y sus consecuencias legales en identidad, alimentos y derechos sucesorios.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🏠</div>
+          <h4>Convenios familiares</h4>
+          <p>Redacción y revisión de convenios para regular convivencia, alimentos, custodia y otros acuerdos que permitan mayor certeza jurídica entre las partes.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🤝</div>
+          <h4>Asesoría preventiva</h4>
+          <p>Consultoría jurídica para anticipar riesgos, ordenar documentación y valorar la vía adecuada antes de iniciar procedimientos contenciosos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="about">
+        <div class="panel dark">
+          <h4>Compromiso del despacho</h4>
+          <p>
+            El enfoque del sitio combina formalidad institucional con claridad visual para transmitir confianza. La intención es que el visitante identifique rápidamente el ámbito de especialidad y tenga acceso inmediato a contacto directo por WhatsApp.
+          </p>
+          <ul>
+            <li>Atención profesional y confidencial.</li>
+            <li>Lenguaje claro para el cliente.</li>
+            <li>Imagen sobria propia de un despacho jurídico.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h4>Perfil del sitio</h4>
+          <p>
+            Esta demo fue diseñada como una página de presentación para un despacho llamado <strong>Negrete &amp; Abogados</strong>, centrado exclusivamente en derecho familiar. Incluye navegación, portada, servicios, sección institucional y acceso directo a WhatsApp.
+          </p>
+          <p>
+            El estilo utiliza tonos azul marino, blanco y dorado para proyectar formalidad, confianza y elegancia, elementos visuales comúnmente usados en identidad corporativa jurídica.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-box" id="contacto">
+        <h3>Agenda atención por WhatsApp</h3>
+        <p>
+          Para solicitar información sobre divorcio, custodia, pensión alimenticia o cualquier asunto de derecho familiar, utiliza el botón siguiente. El enlace abre directamente el chat con el número proporcionado.
+        </p>
+        <a class="whatsapp-btn" href="https://wa.me/524622492096?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20en%20derecho%20familiar" target="_blank" rel="noopener noreferrer">📱 Abrir WhatsApp</a>
+        <div class="mini-note">Número vinculado: 462 249 2096</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Negrete &amp; Abogados</strong><br/>Sitio demo enfocado en Derecho Familiar</div>
+      <div>Contacto directo por WhatsApp · Imagen formal de despacho jurídico</div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/524622492096?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20en%20derecho%20familiar" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">💬</a>
+</body>
+</html>
